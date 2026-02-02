@@ -1,0 +1,23 @@
+<div class="row g-3">
+  @for (user of userList(); track $index) {
+    <div class="col-lg-4 ">
+      <div class="card bg-secondary-subtle  text-center border border-info-subtle rounded-5 ">
+        <img class="card-img-top mb-4" [src]="user.image" alt="" />
+        <div class="card-body">
+            <p
+          class="text-white rounded-pill p-1 text-center"
+          [style.background-color]="titleColors.get(user.title)"
+        >
+          {{ user.title }}
+        </p>
+        <p>User name: {{ user.name }}</p>
+        <p>Email: {{user.email}}</p>
+        <p>Phone: {{ user.phone }}</p>
+        <p>Birthdate: {{ user.birthdate }}</p>
+        </div>
+      </div>
+    </div>
+  }@empty {
+    <p class="display-1">no users found</p>
+  }
+</div>
